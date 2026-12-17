@@ -1,6 +1,4 @@
 ---
-- name: nginx install
-
 - name: nginx
   ansible.builtin.yum:
     name: nginx
