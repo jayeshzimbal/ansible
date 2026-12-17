@@ -1,2 +1,15 @@
 ---
-# tasks file for test
+- name: nginx install
+  tasks:
+   - name: nginx
+     ansible.builtin.yum:
+      name: nginx
+      state: present
+   - name: copyfile 
+     ansible.builtin.copy:
+      src: files/index.html
+      dest: /usr/share/nginx/html
+      owner: root
+      group: root
+      mode: '0666'
+
