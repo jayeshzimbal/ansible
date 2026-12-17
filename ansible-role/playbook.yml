@@ -2,23 +2,4 @@
 - name: install nginx
   hosts: all
   become: true
-  tasks:
-    - name: install nginx
-      ansible.builtin.yum:
-        name: nginx
-        state: present
-    - name: create web root directory
-      ansible.builtin.file:
-        path: /usr/share/nginx/html
-        state: directory
-        owner: root
-        group: root
-        mode: '0755'
-    - name: copy file which index.html
-      ansible.builtin.copy:
-        src: index.html
-        dest: /usr/share/nginx/html
-        owner: root
-        group: root
-        mode: '0644'
-
+ 
