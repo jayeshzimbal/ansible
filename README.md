@@ -56,3 +56,7 @@ To edit an existing encrypted file:
 ```bash
   ansible-vault edit group_vars/all/pass.yml --vault-password-file vault.pass
   ```
+To pass the password to the playbook :
+```bash
+  ansible-playbook -i ansible-inventry playbook.yml --vault-password-file vault.pass
+  ```
