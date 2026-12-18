@@ -14,7 +14,7 @@ Verify connectivity to all hosts defined in your inventory file:
 ```bash
 ansible -i <inventory_file> all -m ping
 ```
-Run Ad-Hoc Modules
+# Run Ad-Hoc Modules
 Run commands against specific hosts or groups (e.g., `all`, `webservers`, `dbservers`) using a module (e.g., `shell`, `command`, `copy`):
 ```bash
 ansible -i <inventory_file> <host_group> -m <module> -a "<ad-hoc_command>"
@@ -24,7 +24,7 @@ Example:
 ansible -i hosts webservers -m shell -a "uptime"
 ```
 ---
-3. Running Playbooks
+# 3. Running Playbooks
 Execute an Ansible playbook using a specified inventory file:
 ```bash
 ansible-playbook -i <inventory_file> <playbook_file.yml>
