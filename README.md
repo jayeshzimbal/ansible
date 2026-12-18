@@ -1,7 +1,7 @@
 # ansible
 Ansible Quick Reference Guide
 This guide covers essential Ansible commands for installation, running ad-hoc tasks, executing playbooks, creating roles, and managing secrets with Ansible Vault.
----
+-----
 1. Installation
 Install Ansible using `yum` (for RHEL/CentOS/Amazon Linux systems):
 ```bash
