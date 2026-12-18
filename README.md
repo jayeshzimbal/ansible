@@ -2,19 +2,19 @@
 Ansible Quick Reference Guide
 This guide covers essential Ansible commands for installation, running ad-hoc tasks, executing playbooks, creating roles, and managing secrets with Ansible Vault.
 -----
-1. Installation
+# 1. Installation
 Install Ansible using `yum` (for RHEL/CentOS/Amazon Linux systems):
 ```bash
 yum install ansible -y
 ```
 ---
-2. Ad-Hoc Commands
+# 2. Ad-Hoc Commands
 Check Connectivity (Ping)
 Verify connectivity to all hosts defined in your inventory file:
 ```bash
 ansible -i <inventory_file> all -m ping
 ```
-# Run Ad-Hoc Modules
+Run Ad-Hoc Modules
 Run commands against specific hosts or groups (e.g., `all`, `webservers`, `dbservers`) using a module (e.g., `shell`, `command`, `copy`):
 ```bash
 ansible -i <inventory_file> <host_group> -m <module> -a "<ad-hoc_command>"
@@ -30,19 +30,19 @@ Execute an Ansible playbook using a specified inventory file:
 ansible-playbook -i <inventory_file> <playbook_file.yml>
 ```
 ---
-4. Roles Management
+# 4. Roles Management
 Initialize a new role directory structure using Ansible Galaxy:
 ```bash
 ansible-galaxy role init <role_name>
 ```
 ---
-5. Ansible Vault (Managing Secrets)
+# 5. Ansible Vault (Managing Secrets)
 Generate a Vault Password File
 Create a secure, base64-encoded password file for encrypting/decrypting secrets:
 ```bash
 openssl rand -base64 2048 > vault.pass
 ```
-> **Note:** Make sure to add `vault.pass` to your `.gitignore` file so it is never committed to version control.
+># **Note:** Make sure to add `vault.pass` to your `.gitignore` file so it is never committed to version control.
 Create or Edit an Encrypted File
 Use the generated password file to create or edit encrypted variables (e.g., `group_vars/all/pass.yml`):
 ```bash
