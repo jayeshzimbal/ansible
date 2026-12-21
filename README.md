@@ -44,8 +44,10 @@ openssl rand -base64 2048 > vault.pass
 ```
 ># **Note:** Make sure to add `vault.pass` to your `.gitignore` file so it is never committed to version control.
 Create or Edit an Encrypted File
+in <file.yaml> contain your pass and <vault.pass> is use to decrypt your <file.yaml> file 
 Use the generated password file to create or edit encrypted variables (e.g., `group_vars/all/pass.yml`):
 ```bash
+ansible-vault <create,edit,decrypt> <file.yaml>
 ansible-vault <create|edit> group_vars/all/pass.yml --vault-password-file vault.pass
 ```
 To create a new encrypted file:
