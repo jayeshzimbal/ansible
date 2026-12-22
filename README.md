@@ -37,17 +37,25 @@ ansible-galaxy role init <role_name>
 ```
 ---
 # 5. Ansible Vault (Managing Secrets)
-Generate a Vault Password File
-Create a secure, base64-encoded password file for encrypting/decrypting secrets:
+Generate a random password directly into the file (if OpenSSL is installed):
 ```bash
 openssl rand -base64 2048 > vault.pass
+```
+you can use this one also 
+```bash
+vi vault.pass
+chmod 600 vault.pass
 ```
 ># **Note:** Make sure to add `vault.pass` to your `.gitignore` file so it is never committed to version control.
 Create or Edit an Encrypted File
 in <file.yaml> contain your pass and <vault.pass> is use to decrypt your <file.yaml> file 
 ```bash
 ansible-vault <create,edit,decrypt> <file.yaml>
-ansible-vault <create|edit> group_vars/all/pass.yml --vault-password-file vault.pass
+ansible-vault create --vault-password-file vault.pass <file.yml>
+# or encrypt an existing file:
+ansible-vault encrypt --vault-password-file vault.pass <file.yml>
+
+ansible-vault <create|edit> <file.yml --vault-password-file vault.pass
 ```
 To create a new encrypted file:
 ```bash
